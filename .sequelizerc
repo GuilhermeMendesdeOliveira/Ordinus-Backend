@@ -1,0 +1,9 @@
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+export const config = path.resolve(__dirname, 'src', 'config', 'database.ts');
+export const 'models-path' = path.resolve(__dirname, 'src', 'database', 'models');
+export const 'migrations-path' = path.resolve(__dirname, 'src', 'database', 'migrations');
+export const 'seeders-path' = path.resolve(__dirname, 'src', 'database', 'seeders');
