@@ -687,7 +687,11 @@ Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para ma
 
 ---
 
+<<<<<<< HEAD
 ### Desenvolvido com ❤️ por Jeniffer Lemes Advocacia
+=======
+### Desenvolvido por ®️ Guilherme Mendes de Oliveira
+>>>>>>> 83ce60f131e15e062e18e1bd46320c3e93599d68
 
 <p align="center">
   <img src="https://img.shields.io/badge/⚖️-Ordinus-1a1a2e?style=for-the-badge" alt="Ordinus"/>
