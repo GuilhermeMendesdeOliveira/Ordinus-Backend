@@ -9,13 +9,14 @@ async function seedAdmin() {
   const email = 'jenifferlemesadvocacia@gmail.com';
   const existing = await User.findOne({ where: { email } });
 
-  if (existing) {
-    logger.info('Admin user already exists, skipping seed');
-    return;
-  }
-
   const salt = await bcrypt.genSalt(12);
   const passwordHash = await bcrypt.hash('@J07202531g', salt);
+
+  if (existing) {
+    await existing.update({ password_hash: passwordHash });
+    logger.info('Admin user password updated');
+    return;
+  }
 
   await User.create({
     id: uuidv4(),
