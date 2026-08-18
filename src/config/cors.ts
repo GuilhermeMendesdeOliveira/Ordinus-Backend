@@ -1,12 +1,5 @@
 import { env } from './env.js';
 
-const ALLOWED_ORIGINS = [
-  'http://localhost:3000',
-  'http://localhost:3001',
-  'http://localhost:5173',
-  'http://localhost:8080',
-];
-
 export const corsConfig = {
   origin: (origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) => {
     // Allow requests with no origin (like mobile apps or curl)
@@ -14,12 +7,13 @@ export const corsConfig = {
       return callback(null, true);
     }
 
-    if (ALLOWED_ORIGINS.includes(origin)) {
+    // Allow configured origin
+    if (env.CORS_ORIGIN === '*' || env.CORS_ORIGIN === origin) {
       return callback(null, true);
     }
 
-    // In development, allow all origins
-    if (env.NODE_ENV === 'development') {
+    // Allow all sslip.io subdomains in development/preview
+    if (origin.endsWith('.sslip.io')) {
       return callback(null, true);
     }
 
