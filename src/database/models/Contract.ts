@@ -5,7 +5,7 @@ interface ContractAttributes {
   id: string;
   client_id: string;
   template_id?: string;
-  status: 'draft' | 'final' | 'signed' | 'cancelled';
+  status: 'draft' | 'sent' | 'final' | 'signed' | 'cancelled';
   pdf_key?: string;
   signed_at?: Date;
   signed_by_client_id?: string;
@@ -20,7 +20,7 @@ class Contract extends Model<ContractAttributes, ContractCreationAttributes> imp
   declare id: string;
   declare client_id: string;
   declare template_id?: string;
-  declare status: 'draft' | 'final' | 'signed' | 'cancelled';
+  declare status: 'draft' | 'sent' | 'final' | 'signed' | 'cancelled';
   declare pdf_key?: string;
   declare signed_at?: Date;
   declare signed_by_client_id?: string;
@@ -53,7 +53,7 @@ Contract.init(
       },
     },
     status: {
-      type: DataTypes.ENUM('draft', 'final', 'signed', 'cancelled'),
+      type: DataTypes.ENUM('draft', 'sent', 'final', 'signed', 'cancelled'),
       defaultValue: 'draft',
     },
     pdf_key: {
