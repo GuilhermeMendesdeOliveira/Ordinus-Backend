@@ -25,15 +25,6 @@ if (env.DB_DIALECT === 'sqlite') {
       host: env.DB_HOST || 'localhost',
       port: env.DB_PORT || 5432,
       dialect: 'postgres',
-      ssl: env.DB_SSL,
-      dialectOptions: env.DB_SSL
-        ? {
-            ssl: {
-              require: true,
-              rejectUnauthorized: false,
-            },
-          }
-        : {},
       logging: (msg) => logger.debug(msg),
       define: {
         timestamps: true,

@@ -16,7 +16,6 @@ const envSchema = z.object({
   DB_NAME: z.string().optional(),
   DB_USER: z.string().optional(),
   DB_PASSWORD: z.string().optional(),
-  DB_SSL: z.coerce.boolean().optional(),
 
   // JWT
   JWT_SECRET: z.string().min(32),
